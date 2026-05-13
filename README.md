@@ -1,6 +1,6 @@
-# Dame Health - Shopify Theme
+# Dame Health — Shopify Theme
 
-A customized Shopify storefront for **Dame Health**, a women's health and wellness brand offering plant-based supplements. Built on Shopify's Dawn theme (v15.4.1) with targeted customizations for product presentation, mobile UX, and brand identity.
+This is a customized Shopify storefront I built for **Dame Health**, a women's health and wellness brand selling plant-based supplements. I started with Shopify's Dawn theme (v15.4.1) and made targeted customizations focused on the product page experience, mobile usability, and brand presentation.
 
 ---
 
@@ -8,117 +8,118 @@ A customized Shopify storefront for **Dame Health**, a women's health and wellne
 
 ### Prerequisites
 
-- A [Shopify Partner](https://partners.shopify.com/) account or a Shopify store with theme access
-- [Shopify CLI](https://shopify.dev/docs/themes/tools/cli) installed (`npm install -g @shopify/cli @shopify/theme`)
+- A [Shopify Partner](https://partners.shopify.com/) account or a store with theme access
+- [Shopify CLI](https://shopify.dev/docs/themes/tools/cli) installed — `npm install -g @shopify/cli @shopify/theme`
 - Node.js 18+ and Git
 
-### Local Development
+### Running Locally
 
 ```bash
-# Clone the repository
 git clone https://github.com/sahanowajkreative/damehealth.git
 cd damehealth
 
-# Authenticate with your Shopify store
+# Connect to your Shopify store and start the dev server
 shopify theme dev --store your-store.myshopify.com
 ```
 
-This starts a local development server with hot reload. Changes to `.liquid`, `.css`, and `.js` files reflect immediately in the browser.
+This gives you a local preview with hot reload. Any changes to `.liquid`, `.css`, or `.js` files show up in the browser right away.
 
-### Deploying to Shopify
+### Deploying
 
 ```bash
-# Push theme to your store (as unpublished draft)
+# Push as an unpublished draft
 shopify theme push --unpublished
 
-# Or push to a specific theme
+# Or target a specific theme by ID
 shopify theme push --theme THEME_ID
 ```
 
 ### Project Structure
 
 ```
-├── assets/          CSS, JS, SVGs, and static assets
-├── config/          Theme settings schema and current settings
-├── layout/          Base layout templates (theme.liquid, password.liquid)
+├── assets/          CSS, JS, SVGs, static files
+├── config/          Theme settings and schema
+├── layout/          Base layouts (theme.liquid, password.liquid)
 ├── locales/         Translation files (30+ languages)
-├── sections/        Modular page sections (header, footer, product, etc.)
-├── snippets/        Reusable Liquid partials (cards, icons, variant pickers)
-└── templates/       Page-level JSON templates binding sections to routes
+├── sections/        Modular page sections
+├── snippets/        Reusable Liquid partials
+└── templates/       JSON templates that wire sections to routes
 ```
 
 ---
 
-## Approach and Architecture Decisions
+## My Approach and Architecture Decisions
 
-### Base Theme: Dawn v15.4.1
+### Why I chose Dawn as the base
 
-Dawn was chosen as the foundation because it is Shopify's reference theme - performance-optimized, accessible, and maintained by Shopify's own team. Rather than building from scratch, the approach was to extend Dawn with surgical customizations, keeping the upgrade path open for future Dawn updates.
+I didn't want to build a theme from scratch when Dawn already solves the hard problems — accessibility, performance, responsive design, and Shopify's Online Store 2.0 compatibility. Starting from Dawn let me spend my time on the parts that actually matter for this brand instead of reinventing the wheel.
 
-### Customization Strategy
+That said, I was careful about *how* I customized it. I wanted to keep the upgrade path open so the store can benefit from future Dawn updates without painful merge conflicts.
 
-All customizations follow a **non-destructive override** pattern:
+### How I structured the customizations
 
-1. **Custom CSS** (`assets/custom.css`) - All visual overrides are isolated in a single stylesheet rather than modifying Dawn's core CSS files. This makes it easy to identify what was changed and simplifies future theme updates.
+I followed a simple rule: **don't touch Dawn's core files unless absolutely necessary.**
 
-2. **Custom Sections** (`sections/trust-badges.liquid`) - New sections are added as standalone files rather than modifying existing Dawn sections. The trust badges section is a fully self-contained component with its own schema settings, making it configurable from the Shopify theme editor without touching code.
+- **`assets/custom.css`** — All my visual overrides live in one dedicated stylesheet. I didn't scatter changes across Dawn's existing CSS files. This way, anyone reviewing the code can open one file and immediately see everything I changed.
 
-3. **Template-Level Composition** (`templates/product.json`) - Product pages are composed through JSON templates that wire together sections and blocks. Feature badges, trust badges, and rich text callouts ("No Side Effects", "Vetted by Doctors") are configured as section blocks rather than hardcoded, allowing non-developers to edit content from the admin.
+- **`sections/trust-badges.liquid`** — When I needed new functionality (like trust badges on the product page), I created standalone section files with their own schema. This means they're fully configurable from the Shopify admin — no code changes needed to update the badge text or icons.
 
-### Product Page Architecture
+- **`templates/product.json`** — I used Shopify's JSON template system to compose the product page from sections and blocks. Things like the feature badges ("Boosts Energy & Immunity", "Supports Hormonal Balance") and the "No Side Effects / Vetted by Doctors" callout are all block-based, so the store owner can edit them without a developer.
 
-The product page is the primary conversion surface and received the most attention:
+### Product page — where I spent the most time
 
-- **Thumbnail slider gallery** with horizontal scrolling on mobile (6 visible thumbnails)
-- **Feature badges** using a block-based system with configurable icons and text (energy, hormonal balance, plant protein, gut health)
-- **Variant picker** with button-style selectors and circular swatch support
-- **Sticky product info** panel that follows the user on scroll (desktop)
-- **Trust badges** section below product details reinforcing shipping, COD, delivery, and origin
+This is the main conversion page, so it got the most attention:
 
-### Typography and Branding
+- A **thumbnail slider gallery** that collapses into a horizontal scrollable row on mobile (showing 6 thumbnails)
+- **Feature badges** with configurable icons and labels, styled with the brand's purple palette
+- **Button-style variant picker** with circular swatch support
+- **Sticky product info** on desktop so the "Add to Cart" button stays visible while scrolling through images
+- **Trust badges** below the product details (free shipping, COD, delivery time, Made in India)
 
-- **Poppins** font family for both headings and body text, loaded via Shopify's font CDN
-- Custom color scheme (`scheme-69a34176...`) with brand purples (`#7b2d8e`, `#6b1c6b`) used consistently across badges, icons, and accents
-- Page width constrained to 1200px for comfortable reading on wide screens
+### Branding choices
+
+I used **Poppins** for both headings and body text — it's clean, modern, and fits the health/wellness space well. The brand colors are built around purples (`#7b2d8e`, `#6b1c6b`), which I applied consistently across feature badges, trust badge icons, and accent elements through a custom color scheme in the theme settings.
 
 ---
 
 ## Performance Considerations
 
-### Asset Loading
+### What I did to keep things fast
 
-- All JavaScript files use `defer` loading to avoid blocking the initial render
-- CSS is loaded per-section using Shopify's `stylesheet_tag` filter, meaning only styles needed for the current page are fetched
-- Scroll-reveal animations (`animations.js`) are conditionally loaded only when enabled in theme settings
+**JavaScript** — Every script in the theme uses `defer` loading, so nothing blocks the initial HTML render. I didn't reach for React, Vue, or any framework. All the interactive components (product info, variant selectors, sliders) are built with vanilla JS custom elements, which keeps the bundle size minimal.
 
-### Image Optimization
+**CSS** — Styles are loaded per-section using Shopify's `stylesheet_tag` filter. So if a page doesn't have a slideshow, it doesn't load slideshow CSS. The scroll-reveal animations are also conditionally loaded — they only get fetched when enabled in theme settings.
 
-- Images are served through Shopify's CDN with automatic format negotiation (WebP where supported) and responsive `srcset` sizing
-- Product media uses `contain` fit mode to avoid cropping, with constrained viewport height to prevent layout shifts
-- SVG icons are used for all UI elements (120+ SVGs) instead of icon fonts, reducing payload and eliminating FOIT
+**Images** — Shopify's CDN handles the heavy lifting here: automatic WebP conversion, responsive `srcset` generation, and edge caching. I used `contain` fit mode for product media to avoid awkward cropping, and constrained the viewport height to prevent layout shifts as images load. For UI icons, I went with inline SVGs (120+) instead of an icon font — no extra HTTP request, no flash of invisible text.
 
-### Rendering
-
-- Liquid templates leverage Shopify's server-side rendering and edge caching
-- Section-based architecture enables Shopify's built-in lazy loading of below-the-fold sections
-- No external JavaScript frameworks or dependencies - all interactivity is built with vanilla JS custom elements (`<product-info>`, `<variant-selects>`, `<slider-component>`)
-
-### Mobile Optimization
-
-- Custom CSS in `assets/custom.css` specifically targets sub-750px viewports
-- Thumbnail gallery converts to a scrollable single row on mobile with hidden scrollbars for a clean native feel
-- Product media containers add horizontal padding (20px) on mobile to prevent edge-to-edge bleed
+**Mobile-specific work** — The custom CSS in `custom.css` targets viewports under 750px. The thumbnail gallery switches to a single scrollable row with hidden scrollbars for a cleaner look. Product images get horizontal padding so they don't bleed to the screen edges.
 
 ---
 
-## Trade-offs Made
+## Trade-offs I Made
 
-| Decision | Benefit | Trade-off |
-|----------|---------|-----------|
-| **Dawn as base theme** | Battle-tested performance, accessibility, and Shopify support | Constrained to Dawn's structural patterns; some UI ideas required workarounds rather than clean implementations |
-| **Single `custom.css` file** | All overrides in one place; easy to audit and update | Uses `!important` overrides in some cases to beat Dawn's specificity, which is fragile if Dawn changes its selectors |
-| **Template-scoped section IDs in CSS** | Targets exact elements without side effects | CSS rules like `#GalleryThumbnails-template--26647364272447__main` are tied to a specific template ID and will break if the template is recreated |
-| **No build step or preprocessor** | Zero tooling overhead; any developer can edit immediately | No CSS variables scoping, no SCSS nesting, no autoprefixer - manual vendor prefixes and repetition in places |
-| **Hiding scrollbars on mobile thumbnails** | Cleaner visual appearance | Reduces discoverability - users may not realize the row is scrollable without visual affordance |
-| **Disabled sections (related products, image-with-text)** | Keeps the product page focused on conversion | Content is still in the template JSON; not removed, just toggled off. Adds minor parse overhead. |
-| **30+ locale files included** | Full internationalization ready out of the box | Adds ~2MB to the repo for languages that may never be used; could be trimmed for stores targeting a single market |
+**Dawn as the foundation** — This gave me a reliable, well-tested starting point, but it also means I'm working within Dawn's structural constraints. A few UI ideas I had required CSS workarounds rather than clean implementations because I didn't want to fork Dawn's core templates.
+
+**Single custom.css file** — Having all overrides in one place makes the codebase easy to audit, but some of those overrides use `!important` to beat Dawn's specificity. That's a bit fragile — if Dawn updates its selectors in a future version, those rules could break.
+
+**Template-scoped CSS selectors** — In a couple of places, I targeted specific template IDs in my CSS (like `#GalleryThumbnails-template--26647364272447__main`). This avoids unintended side effects, but those selectors are tied to a specific template instance and would break if the template gets recreated in the Shopify admin.
+
+**No build tooling** — I kept things simple with plain CSS and JS — no Sass, no bundler, no preprocessor. Any developer can jump in and start editing immediately without setting up a build pipeline. The downside is some repetition in the CSS that a preprocessor would handle more elegantly.
+
+**Hidden scrollbars on mobile thumbnails** — This looks cleaner, but it removes the visual hint that the row is scrollable. I thought the trade-off was worth it for the cleaner aesthetic, but it's something I'd want to A/B test with real users.
+
+---
+
+## What I'd Improve with More Time
+
+- **Replace the template-scoped CSS selectors** with more generic class-based targeting. Right now a couple of rules are tied to specific template IDs, which is brittle. I'd refactor those to use Dawn's existing CSS class patterns instead.
+
+- **Add a proper scroll indicator** for the mobile thumbnail gallery — maybe a subtle fade at the edges or a dot indicator — so users know there's more to scroll.
+
+- **Clean up disabled sections** in `product.json`. I left related products and image-with-text toggled off rather than removing them entirely. With more time, I'd either wire them up properly or remove them to keep the template lean.
+
+- **Trim the locale files**. The theme ships with 30+ translation files. For a store targeting primarily one market, I'd strip it down to just the languages actually needed — saves a couple megabytes in the repo.
+
+- **Introduce CSS custom properties** for the brand colors and spacing values. Right now the purples and padding values are scattered across files. A small set of CSS variables at the root level would make future brand updates much easier.
+
+- **Add lazy loading for below-the-fold trust badge images**. They load eagerly right now, which isn't a huge deal since they're small, but every bit helps on mobile connections.
