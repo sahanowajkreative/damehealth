@@ -1,0 +1,163 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "rich_text_tkm7TJ": {
+          "type": "rich_text",
+          "settings": {
+            "rich_text_content": "<p><strong>No Side Effects</strong> <strong>Vetted by Doctors</strong></p>"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "feature_badges_hnHmdK": {
+          "type": "feature_badges",
+          "settings": {
+            "icon_1": "lightning_bolt",
+            "image_1": "shopify://shop_images/treadmill-one.png",
+            "text_1": "Boosts Energy & Immunity",
+            "icon_2": "recycle",
+            "image_2": "shopify://shop_images/period.png",
+            "text_2": "Supports Hormonal Balance",
+            "icon_3": "leaf",
+            "image_3": "shopify://shop_images/woman.png",
+            "text_3": "Plant Protein for Women",
+            "icon_4": "heart",
+            "image_4": "shopify://shop_images/emotion-happy.png",
+            "text_4": "Gentle on the Gut",
+            "badge_bg": "#efe3ed",
+            "icon_color": "#6b1c6b"
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        }
+      },
+      "block_order": [
+        "rich_text_tkm7TJ",
+        "title",
+        "description",
+        "feature_badges_hnHmdK",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-69a34176-b3c8-4c67-bfcd-20797812eadb",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "none",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_qbBYKx": {
+      "type": "image-with-text",
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/Group_1000007626_a9301317-1755-4a15-b64e-3cb251891d61.png",
+        "height": "adapt",
+        "desktop_image_width": "large",
+        "layout": "image_first",
+        "image_behavior": "zoom-in",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "trust_badges_WYHR9e": {
+      "type": "trust-badges",
+      "name": "Trust Badges",
+      "settings": {
+        "icon_color": "#7b2d8e",
+        "color_scheme": "scheme-69a34176-b3c8-4c67-bfcd-20797812eadb",
+        "badge_1_image": "shopify://shop_images/Group_345_1.png",
+        "badge_1_text": "Free Shipping on Prepaid Orders",
+        "badge_2_image": "shopify://shop_images/Group_346.png",
+        "badge_2_text": "Cash on Delivery available",
+        "badge_3_image": "shopify://shop_images/Group_347.png",
+        "badge_3_text": "Delivery in 3-5 days",
+        "badge_4_image": "shopify://shop_images/Group_1000008321.png",
+        "badge_4_text": "Proudly Made in India",
+        "padding_top": 64,
+        "padding_bottom": 16
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products",
+    "image_with_text_qbBYKx",
+    "trust_badges_WYHR9e"
+  ]
+}
